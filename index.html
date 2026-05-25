@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- CSP for XSS and iframes/images -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; img-src 'self' https://images.unsplash.com https://drive.google.com https://*.googleusercontent.com data:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; upgrade-insecure-requests;">
+  <meta name="description" content="Menú digital de Capital Pastry - Exquisita repostería artesanal">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Capital Pastry">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Capital Pastry | Tu app & Admin</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1521qpLYf07hv0tMZq1DkME7F1jmfLEYo">
+  <link rel="shortcut icon" type="image/png"
+    href="https://lh3.googleusercontent.com/d/1521qpLYf07hv0tMZq1DkME7F1jmfLEYo">
+  <link rel="apple-touch-icon" type="image/png"
+    href="https://lh3.googleusercontent.com/d/1521qpLYf07hv0tMZq1DkME7F1jmfLEYo">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+  <!-- Contenedor de Notificaciones Toast Flotantes -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <header>
+    <div class="header-wrapper">
+      <div class="brand-container">
+        <h1 class="brand-title">Capital Pastry</h1>
+        <p class="brand-subtitle" id="header-subtitle">Tu app</p>
+      </div>
+      <div class="header-actions">
+        <!-- Botón Instagram -->
+        <a href="https://www.instagram.com/capital_pastry?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+          target="_blank" class="social-btn instagram-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <!-- Botón WhatsApp -->
+        <a href="https://wa.me/573103447684?text=Hola,%20me%20gustar%C3%ADa%20hacer%20un%20pedido%20de%20Capital%20Pastry."
+          target="_blank" class="social-btn whatsapp-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+          </svg>
+        </a>
+
+        <button id="toggle-admin-btn" class="social-btn admin-login-btn" title="Login Admin" aria-label="Login Admin">
+          <svg viewBox="0 0 512 512" width="20" height="20" fill="currentColor">
+            <path d="M256 288c79.5 0 144-64.5 144-144S335.5 0 256 0 112 64.5 112 144s64.5 144 144 144zm128 32h-43.2c-23.2 18.5-52.1 30-83.6 30-31.4 0-60.3-11.5-83.6-30H128C57.3 320 0 377.3 0 448v16c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48v-16c0-70.7-57.3-128-128-128zM256 368l-32 112h64l-32-112z"/>
+          </svg>
+        </button>
+        <button id="logout-btn" class="social-btn logout-btn hidden" title="Cerrar Sesión" aria-label="Cerrar Sesión">
+          <svg viewBox="0 0 512 512" width="20" height="20" fill="currentColor">
+            <path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===============================
+       VISTA PÚBLICA (CATÁLOGO / ACERCA)
+       =============================== -->
+  <main id="public-view">
+    <nav class="category-container" aria-label="Categorías de menú">
+      <div class="category-scroll" id="category-scroll">
+        <!-- Categories injected via JS -->
+      </div>
+    </nav>
+
+
+
+    <!-- Cargador -->
+    <div id="loader" class="loader-container">
+      <div class="spinner"></div>
+      <p>Cargando delicias...</p>
+    </div>
+
+    <!-- Catálogo de Productos -->
+    <section id="product-grid" class="product-grid hidden" aria-label="Catálogo de productos">
+      <!-- Products injected via JS -->
+    </section>
+
+    <!-- Sección Acerca De -->
+    <section id="about-section" class="about-section hidden">
+      <div class="about-split card" style="margin-bottom: 2rem;">
+        <div class="image-container"
+          style="width:100%; border-radius: var(--border-radius); overflow: hidden; border: var(--glass-border); max-height: 400px; display: flex; align-items: center; justify-content: center;">
+          <img src="https://lh3.googleusercontent.com/d/1u6Kr8mNhzrrY2MnsL7qxH0972Vgp-C4f" alt="Capital Pastry Historia"
+            style="width:100%; height:100%; object-fit: cover;">
+        </div>
+        <div class="about-summary">
+          <h2 style="color:var(--accent-gold); margin-bottom:1rem; font-family:'Playfair Display',serif;">Nuestra
+            Historia</h2>
+          <p style="color:var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">Fundados con la pasión de
+            llevar los mejores postres artesanales a tu mesa. En Capital Pastry horneamos recuerdos inolvidables con los
+            ingredientes más puros y la dedicación de nuestra familia.</p>
+          <p style="color:var(--text-secondary); line-height: 1.6;">Cada dulce es un tributo a la repostería
+            tradicional, combinando el cariño de siempre con toques de innovación. Ya sea una tarta de chocolate intenso
+            o un delicado croissant, prometemos deleitar todos tus sentidos y hacer de tu día algo especial.</p>
+          <p style="margin-top:1.5rem; font-weight: 500;">
+            <a href="https://youtu.be/fx-EgPRU5kM" target="_blank"
+              style="color: var(--accent-gold); text-decoration: underline; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+              </svg>
+              ¡Míralo en YouTube!
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <h3 style="color:var(--accent-gold); margin-bottom:1rem;">Nuestra Ubicación</h3>
+        <p style="margin-bottom:1rem; color:var(--text-secondary);">Visítanos y prueba la frescura en persona.</p>
+        <div class="map-container">
+          <!-- Google Maps Embed actualizado -->
+          <iframe src="https://maps.google.com/maps?q=4.709107,-74.113894&hl=es&z=15&output=embed" width="100%"
+            height="250" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón para Compartir Menú Digital -->
+    <div style="text-align: center; margin: 3rem 0 1rem 0;">
+      <button id="share-menu-btn" class="share-menu-btn" aria-label="Compartir menú digital">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+        Compartir Menú con Amigos
+      </button>
+    </div>
+  </main>
+
+  <!-- ===============================
+       VISTA ADMINISTRADOR (SPA)
+       =============================== -->
+  <main id="admin-view" class="hidden">
+    <!-- Pantalla de Login -->
+    <div id="login-container" class="dashboard-container login-wrapper">
+      <div class="card login-card">
+        <h3>Acceso Restringido</h3>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Usuario</label>
+            <input type="text" id="username" required>
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="password" required>
+          </div>
+          <button type="submit" class="submit-btn" id="login-btn">Ingresar</button>
+          <button type="button" class="cancel-btn" id="cancel-login-btn"
+            style="width:100%; margin-top:1rem;">Cancelar</button>
+          <p id="login-error" class="error-msg hidden">Credenciales inválidas</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Panel de Control -->
+    <div id="admin-panel" class="dashboard-container hidden">
+      <nav class="admin-tabs">
+        <button class="tab-btn active" data-target="tab-analytics">Analíticas</button>
+        <button class="tab-btn" data-target="tab-catalog">Catálogo CRUD</button>
+        <button class="tab-btn" data-target="tab-reservations">Reservaciones</button>
+      </nav>
+
+      <div id="admin-loader" class="loader-container hidden">
+        <div class="spinner"></div>
+        <p>Procesando...</p>
+      </div>
+
+      <!-- Pestaña Analíticas -->
+      <div id="tab-analytics" class="tab-content active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <h2 style="margin:0; font-family:'Playfair Display', serif; color:var(--accent-gold);">Métricas de Negocio</h2>
+          <button id="export-csv-btn" class="submit-btn" style="width:auto; padding:0.6rem 1.2rem; font-size:0.9rem; margin:0;">📥 Exportar Reporte CSV</button>
+        </div>
+        <div class="dashboard-grid">
+          <section class="card kpi-card kpi-glow">
+          <div class="kpi-icon">👥</div>
+          <h3>Consultas de Menú / Mes</h3>
+          <p class="kpi-value" id="kpi-sessions">0</p>
+          <span class="kpi-trend positive">↑ +14.5% vs mes anterior</span>
+        </section>
+
+        <section class="card kpi-card kpi-glow">
+          <div class="kpi-icon">🔥</div>
+          <h3>Tasa de Conversión a Pedido</h3>
+          <p class="kpi-value" id="kpi-conversion">68.4%</p>
+          <span class="kpi-trend positive">↑ Excelente retención</span>
+        </section>
+
+        <section class="card kpi-card kpi-glow">
+          <div class="kpi-icon">🏷️</div>
+          <h3>Ticket Promedio Estimado</h3>
+          <p class="kpi-value" id="kpi-ticket">$28.500</p>
+          <span class="kpi-trend positive">+4.2% pedidos combinados</span>
+        </section>
+
+        <section class="card kpi-card kpi-glow">
+          <div class="kpi-icon">💎</div>
+          <h3>Ingresos Brutos Estimados</h3>
+          <p class="kpi-value" id="kpi-revenue">$0</p>
+          <span class="kpi-trend neutral">Proyección mensual</span>
+        </section>
+
+        <section class="card chart-card full-width">
+          <div class="chart-header">
+            <h3>Frecuencia de Consultas por Producto</h3>
+            <span class="chart-badge">Top 5 Destacados</span>
+          </div>
+          <div class="bar-chart" id="chart-products"></div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-header">
+            <h3>Categorías Más Visualizadas</h3>
+          </div>
+          <ul class="ranking-list" id="ranking-categories"></ul>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-header">
+            <h3>Horarios de Mayor Actividad</h3>
+          </div>
+          <ul class="ranking-list" id="ranking-hours"></ul>
+        </section>
+        </div>
+      </div>
+
+      <!-- Pestaña Catálogo CRUD -->
+      <div id="tab-catalog" class="tab-content hidden">
+        <div class="crud-header">
+          <h2>Gestión de Productos</h2>
+          <button id="add-product-btn" class="submit-btn">+ Nuevo Producto</button>
+        </div>
+
+        <div class="table-responsive card">
+          <table class="crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="crud-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pestaña Reservaciones Admin -->
+      <div id="tab-reservations" class="tab-content hidden">
+        <div class="crud-header">
+          <h2>Gestión de Mesas y Reservaciones</h2>
+          <button id="refresh-tables-btn" class="submit-btn">🔄 Actualizar Estado</button>
+        </div>
+        <div id="admin-tables-container" class="tables-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top:1.5rem;">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal CRUD -->
+  <div id="crud-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <h3 id="modal-title">Añadir Producto</h3>
+      <form id="crud-form">
+        <input type="hidden" id="prod-id">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="prod-name" required>
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="prod-category" required>
+            <option value="Postres">Postres</option>
+            <option value="Panaderia">Panaderia</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Precio ($)</label>
+          <input type="number" step="0.01" id="prod-price" required>
+        </div>
+        <div class="form-group">
+          <label>Stock (Unidades)</label>
+          <input type="number" id="prod-stock" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="prod-desc" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>URL Imagen</label>
+          <input type="url" id="prod-image" placeholder="https://..." required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="close-modal-btn">Cancelar</button>
+          <button type="submit" class="submit-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalle de Producto Innovador -->
+  <div id="product-detail-modal" class="detail-sheet-overlay hidden" aria-modal="true" role="dialog">
+    <div class="detail-sheet-container">
+      <div class="detail-sheet-drag-handle" title="Desliza hacia abajo para cerrar"></div>
+      <button id="close-detail-btn" class="detail-sheet-close" aria-label="Cerrar detalle">&times;</button>
+      <div id="detail-sheet-content" class="detail-sheet-content">
+        <!-- Inyectado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de Búsqueda Global -->
+  <button id="floating-search-btn" class="floating-search-btn" aria-label="Buscar en todo el menú" title="Buscar en Postres, Panadería y Bebidas">
+    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  </button>
+
+  <!-- Modal de Búsqueda Global -->
+  <div id="search-modal" class="detail-sheet-overlay hidden" aria-modal="true" role="dialog">
+    <div class="search-modal-container">
+      <div class="search-header" style="display:flex; align-items:center; gap:1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1rem;">
+        <div class="search-input-wrapper" style="flex:1;">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="modal-search-input" class="search-input" placeholder="Buscar en Postres, Panadería, Bebidas..." autocomplete="off" style="width:100%;">
+          <button id="modal-search-clear-btn" class="search-clear-btn" title="Limpiar búsqueda" style="right:1rem;">&times;</button>
+        </div>
+        <button id="close-search-btn" class="detail-sheet-close" style="position:static; margin:0;" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
+      <div id="search-results-container" class="search-results-grid">
+        <p style="color:var(--text-secondary); text-align:center; grid-column: 1/-1; padding:2rem 0;">Escribe arriba para buscar delicias en todo nuestro menú...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de Carrito Mixto -->
+  <button id="floating-cart-btn" class="floating-cart-btn hidden" aria-label="Ver carrito de compras">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+    <span>Ver Carrito</span>
+    <span id="cart-badge" class="cart-badge">0</span>
+  </button>
+
+  <!-- Modal del Carrito -->
+  <div id="cart-modal" class="detail-sheet-overlay hidden" aria-modal="true" role="dialog">
+    <div class="cart-modal-container">
+      <div class="cart-header">
+        <h2>Mi Carrito</h2>
+        <button id="close-cart-btn" class="detail-sheet-close" style="position:static;" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div id="cart-body" class="cart-body">
+        <!-- Productos del carrito inyectados dinámicamente -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Subtotal:</span>
+          <span id="cart-subtotal-val" class="cart-total-val">$0</span>
+        </div>
+        
+        <!-- Selector de Propina Voluntaria -->
+        <div class="tip-section">
+          <span class="tip-label">Propina sugerida para el equipo 💖</span>
+          <div class="tip-pills-row" id="tip-pills-container">
+            <div class="tip-pill active" data-tip="0">Sin propina</div>
+            <div class="tip-pill" data-tip="5">5% ($0)</div>
+            <div class="tip-pill" data-tip="10">10% ($0)</div>
+          </div>
+        </div>
+
+        <div class="cart-total-row" style="margin-top:0.5rem; font-size:1.3rem;">
+          <span class="cart-total-label" style="color:var(--accent-gold);">Total General:</span>
+          <span id="cart-total-val" class="cart-total-val" style="color:var(--accent-gold);">$0</span>
+        </div>
+
+        <button id="proceed-checkout-btn" class="detail-btn-add" style="margin:0; margin-top:0.8rem;">
+          Proceder al Despacho <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-left:0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Opciones de Checkout (Despacho) -->
+  <div id="checkout-modal" class="detail-sheet-overlay hidden" aria-modal="true" role="dialog">
+    <div class="checkout-modal-container">
+      <button id="close-checkout-btn" class="detail-sheet-close" aria-label="Cerrar opciones">&times;</button>
+      <h2>Modalidad de Despacho</h2>
+      <p class="checkout-subtitle">Elige cómo deseas recibir y disfrutar tu pedido de Capital Pastry</p>
+      
+      <div class="checkout-options">
+        <div id="takeaway-btn" class="checkout-card-btn">
+          <span class="checkout-icon">🛍️</span>
+          <h3>Para Llevar / Domicilio</h3>
+          <p style="font-size:0.8rem; color:var(--text-secondary); margin:0;">Empaquetado listo para disfrutar donde quieras</p>
+        </div>
+        <div id="dinein-btn" class="checkout-card-btn">
+          <span class="checkout-icon">🍽️</span>
+          <h3>Consumir en el Local</h3>
+          <p style="font-size:0.8rem; color:var(--text-secondary); margin:0;">Reserva tu mesa en tiempo real para tu visita</p>
+        </div>
+      </div>
+      
+      <div id="takeaway-form" class="hidden">
+        <div class="form-group-custom">
+          <label for="client-name">Tu Nombre y Apellido *</label>
+          <input type="text" id="client-name" placeholder="Ej. Camila Sanchez" required>
+        </div>
+        <div class="form-group-custom">
+          <label for="client-phone">Número de WhatsApp / Celular *</label>
+          <input type="tel" id="client-phone" placeholder="Ej. 3001234567" required>
+        </div>
+        <div class="form-group-custom">
+          <label for="client-notes">Notas Específicas / Indicaciones</label>
+          <textarea id="client-notes" rows="2" placeholder="Ej. Para pasar a recoger a las 4:30 PM"></textarea>
+        </div>
+        <button id="send-takeaway-btn" class="detail-btn-add" style="width:100%; margin-top:0.5rem;">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.86 3.144 3.203-.837zm10.277-5.992c-.564-.282-3.336-1.648-3.853-1.836-.517-.188-.894-.282-1.27.282-.376.565-1.458 1.836-1.787 2.212-.329.377-.659.424-1.223.141-.564-.282-2.381-.878-4.536-2.802-1.677-1.497-2.81-3.348-3.139-3.913-.329-.565-.035-.87.247-1.152.254-.254.564-.659.846-.988.282-.329.376-.565.564-.941.188-.376.094-.706-.047-.988-.141-.282-1.27-3.061-1.741-4.19-.46-.11-1.11-.925-1.5-.925-.376 0-.806-.018-1.23-.018-.424 0-1.112.159-1.694.777-.582.618-2.223 2.172-2.223 5.295 0 3.123 2.277 6.141 2.595 6.565.318.424 4.475 6.836 10.842 9.578 1.515.651 2.697 1.04 3.619 1.332 1.52.482 2.905.413 3.998.251 1.222-.181 3.758-1.536 4.287-3.019.529-1.483.529-2.756.371-3.019-.158-.264-.582-.424-1.146-.706z"/></svg>
+          Confirmar y Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Reserva de 7 Mesas (Consumir en el Local) -->
+  <div id="tables-modal" class="detail-sheet-overlay hidden" aria-modal="true" role="dialog">
+    <div class="tables-modal-container">
+      <button id="close-tables-btn" class="detail-sheet-close" aria-label="Cerrar mesas">&times;</button>
+      <h2>Reserva de Mesas en Tiempo Real</h2>
+      <p class="checkout-subtitle">Selecciona una mesa disponible en nuestro local para tu pedido</p>
+      
+      <div id="tables-grid" class="tables-grid">
+        <!-- Las 7 mesas se inyectan por JS -->
+      </div>
+      
+      <div id="table-reservation-info" class="hidden">
+        <div class="form-group-custom">
+          <label for="table-client-name">Tu Nombre y Apellido *</label>
+          <input type="text" id="table-client-name" placeholder="Ej. Carlos Mendoza" required>
+        </div>
+        <div class="form-group-custom">
+          <label for="table-reserve-time">Hora de Reserva (Mínimo en 1 hora) *</label>
+          <input type="time" id="table-reserve-time" required>
+          <span style="font-size:0.75rem; color:var(--accent-gold); margin-top:0.2rem;">Permanencia máxima de 30 minutos a partir de la hora elegida.</span>
+        </div>
+        <button id="confirm-table-reserve-btn" class="detail-btn-add" style="width:100%;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          Confirmar Reserva y Enviar Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Prompt -->
+  <div id="pwa-install-banner" class="pwa-banner hidden" aria-label="Instalar aplicación">
+    <div class="pwa-info">
+      <img src="https://lh3.googleusercontent.com/d/1521qpLYf07hv0tMZq1DkME7F1jmfLEYo" alt="App Icon" class="pwa-icon">
+      <div>
+        <h4 style="color:var(--accent-gold); margin:0 0 0.2rem 0; font-size:1.05rem;">Capital Pastry App</h4>
+        <p style="margin:0; font-size:0.8rem; color:var(--text-secondary);">Acceso instantáneo, sin conexión y menú de
+          postres siempre a la mano.</p>
+      </div>
+    </div>
+    <div class="pwa-actions">
+      <button id="pwa-dismiss" class="pwa-btn dismiss">Ahora no</button>
+      <button id="pwa-install-btn" class="pwa-btn install">Instalar</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/api.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/admin.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW Fallido', err));
+      });
+    }
+  </script>
+</body>
+
+</html>
